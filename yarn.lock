@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@book000/eslint-config@1.17.14":
-  version "1.17.14"
-  resolved "https://registry.yarnpkg.com/@book000/eslint-config/-/eslint-config-1.17.14.tgz#3cdd7ec86a788e4e08ab500ae9330f52245fa417"
-  integrity sha512-UJF4XwmS4ARRBpCwU6s24f2bjKKwoS+hfYi3nSFeQbsakWMQJC/353dVhzZP+bAJDGwOg9dMo8B+rMHem6i4JQ==
+"@book000/eslint-config@1.17.15":
+  version "1.17.15"
+  resolved "https://registry.yarnpkg.com/@book000/eslint-config/-/eslint-config-1.17.15.tgz#c0179340f28be0486b0312105d8862d254016caa"
+  integrity sha512-gL/851yb4yk2Kfdnao+BLJY/uoTrWV4P7LGqqGo7QOozv4pIW8mBsCbKUr9qYDnLL7BQrG/qAMM4v1vR7YLvpg==
   dependencies:
     "@typescript-eslint/parser" "8.74.0"
     eslint-config-prettier "10.1.8"
