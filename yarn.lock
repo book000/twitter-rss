@@ -14,12 +14,12 @@
     neostandard "0.14.1"
     typescript-eslint "8.74.0"
 
-"@book000/node-utils@1.26.48":
-  version "1.26.48"
-  resolved "https://registry.yarnpkg.com/@book000/node-utils/-/node-utils-1.26.48.tgz#d613bc816c0d3298d852f0f843ddfd2cae75abb9"
-  integrity sha512-eZfXL7R5LR+UgcP91uo2MevUfTRZxs3WiCZIQD9ikRFuWHMTKnD1USAaTFI1IizbhHfXtg6Qgzfowe3Cc9enHg==
+"@book000/node-utils@1.26.49":
+  version "1.26.49"
+  resolved "https://registry.yarnpkg.com/@book000/node-utils/-/node-utils-1.26.49.tgz#2ea7688d34aba3a667033d7fe9bd6e81e602fdf6"
+  integrity sha512-dQyqxiW3HLr3YzUsGqknSqewzcD7Qxe+uEkx8l56RfoWAspRFVsX0OYqrXTLvQFax2wEHUj4K1b+Wvmpx81BzQ==
   dependencies:
-    "@sentry/node" "11.17.0"
+    "@sentry/node" "11.18.0"
     cycle "1.0.3"
     jsonc-parser "3.3.1"
     moment-timezone "0.6.6"
@@ -314,67 +314,67 @@
   resolved "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.152.0.tgz#643ff80ce7aacea025f859f13b60cbb42ae0a613"
   integrity sha512-oM/5rLBm2tPkg0iBgkH/FOeR3PCDpY19GTgAZjMFM8h9WI9VW7cLgzp6nwtarYKmovavIQZ+Fe/RKX/8C8O/Rw==
 
-"@sentry/bundler-plugins@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/bundler-plugins/-/bundler-plugins-11.17.0.tgz#f433b5131c828652e20ec5e1ad95be4550169b2e"
-  integrity sha512-MX7Bb3BCxHbDS7yuok30XnnNMK77NU0plp30DPYXmqa5hgo17lgTdoh8WUw61ttW6q2Fw/nZklNq5k4UaFDRnQ==
+"@sentry/bundler-plugins@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/bundler-plugins/-/bundler-plugins-11.18.0.tgz#a36f57292ef4f560df2adbff5ad66abe3d457fa1"
+  integrity sha512-rFvVTYGF1zGnis+USxzWjnCCSJQwe2+rONiCTU9KE1gZQOGf9ZsgXOadJjZAHu3RBFOMnKtkQ7NUuPlXazEnIw==
   dependencies:
-    "@sentry/core" "11.17.0"
+    "@sentry/core" "11.18.0"
     dotenv "^17.4.2"
     glob "^14.0.3"
     magic-string "~0.30.8 || ^1.0.0"
     oxc-parser "^0.152.0"
     sentry "^0.50.0"
 
-"@sentry/conventions@^0.35.0":
-  version "0.35.0"
-  resolved "https://registry.yarnpkg.com/@sentry/conventions/-/conventions-0.35.0.tgz#061fa4809b2ff1d05e9d4c30311aa52d63081e76"
-  integrity sha512-bq2ecu6zaBni0gG5bHN9cY7fmUsOW49ntjGZ6VA69PVAa1Uk1NvgF1SdTGoVC0zkqQKziTnxzOs9KuuVlpb26w==
+"@sentry/conventions@^0.36.0":
+  version "0.36.0"
+  resolved "https://registry.yarnpkg.com/@sentry/conventions/-/conventions-0.36.0.tgz#4bcdfa35d1676792165e0c12fdb402f9f8d41cca"
+  integrity sha512-FedIjtJSiTZa3VARAds2ok7Q9Xt2LjrZJ1SeaxMvGhRgMw4V+eOaECGa/JbJWe30tw6yehE1W7T4HmgK5XJRTQ==
 
-"@sentry/core@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-11.17.0.tgz#056a307e8b2a3f71dc41f145d596bb2772560a06"
-  integrity sha512-Tf9XOBEMeGdZZNaCBzFTk1lN/q9gzSnWtnNRZW9IYtokM99VVfx4wTWVeg6qZ++c6mNybmhUbltnN7b87RqOwQ==
+"@sentry/core@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-11.18.0.tgz#3c46418fff450e4ec5b266011cdc1e77548228aa"
+  integrity sha512-i5DvfuiCFBznC7zBAdz+C5AVuRLy+RdoGtPOQMELWJSg3CnIfLTUNJQfwweVFrLUeh6CHw0u0W4tpirQnNmx4w==
   dependencies:
-    "@sentry/conventions" "^0.35.0"
+    "@sentry/conventions" "^0.36.0"
 
-"@sentry/node@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/node/-/node-11.17.0.tgz#303cd7916b24927e3772fdfe9abde44343eb1c45"
-  integrity sha512-6/CqLhcVLntu9u8pkelb5HDf8E/uc6beAAl0wTvOEhZokEKwbtmlB4Bv/P6ZSSUvbagJ673DLLauEBVT7CN/Lw==
-  dependencies:
-    "@opentelemetry/api" "^1.9.1"
-    "@sentry/bundler-plugins" "11.17.0"
-    "@sentry/conventions" "^0.35.0"
-    "@sentry/core" "11.17.0"
-    "@sentry/opentelemetry" "11.17.0"
-    "@sentry/server-runtime-injection" "11.17.0"
-    "@sentry/server-utils" "11.17.0"
-
-"@sentry/opentelemetry@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/opentelemetry/-/opentelemetry-11.17.0.tgz#afc95bc351dc52928ee60bb790520552785a2971"
-  integrity sha512-pNl1jJrNQ9uxih2SpmQ6/JdPotUzhvMv8Ioa0g3GkhRWoRSZxwZb191X5xMawL2e9ziQaAhuXhOHUrP6rtJpMA==
-  dependencies:
-    "@sentry/conventions" "^0.35.0"
-    "@sentry/core" "11.17.0"
-
-"@sentry/server-runtime-injection@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/server-runtime-injection/-/server-runtime-injection-11.17.0.tgz#73e8465c800f7dcb2c99e64d063fc3484faa5cfb"
-  integrity sha512-x8B0ZwTQjAVRuZ3G70oSuXKijfdJ3EE79zYuO09heNlt3Aovue+SSsQAktPJhAIhYzAWyjS+Kigxk5/JJOuF3g==
-  dependencies:
-    "@sentry/core" "11.17.0"
-    "@sentry/server-utils" "11.17.0"
-
-"@sentry/server-utils@11.17.0":
-  version "11.17.0"
-  resolved "https://registry.yarnpkg.com/@sentry/server-utils/-/server-utils-11.17.0.tgz#9e9bef29f745ab107ec62e751adf2f85c3c83fec"
-  integrity sha512-wXLtO3zoot7A1cKl8cv2ENMuYJmyEVQAq3gfBO5YLGLAIEAAqkRgZbifbosumLakcd2VHcKqAg8T51V8jxnX8w==
+"@sentry/node@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/node/-/node-11.18.0.tgz#ceeac3c37f372000f6fcad54badf5ef6ade31bc8"
+  integrity sha512-qZFnEG/WOifjfvG9HUiWXM266tmZow0Omq9mZK0hKmevVT4bowgVzNi+jyejVZrBAKqSC2PF96ebymiJ1Z7FPQ==
   dependencies:
     "@opentelemetry/api" "^1.9.1"
-    "@sentry/conventions" "^0.35.0"
-    "@sentry/core" "11.17.0"
+    "@sentry/bundler-plugins" "11.18.0"
+    "@sentry/conventions" "^0.36.0"
+    "@sentry/core" "11.18.0"
+    "@sentry/opentelemetry" "11.18.0"
+    "@sentry/server-runtime-injection" "11.18.0"
+    "@sentry/server-utils" "11.18.0"
+
+"@sentry/opentelemetry@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/opentelemetry/-/opentelemetry-11.18.0.tgz#3dc54f372b4f4ca92d3ede0854a188e7f7af885a"
+  integrity sha512-f5cyOW/cayhmFBWgVaJIeVJ+VLi0tB0rxaNjMBb8eEKAKMBoqCngfEIOeMVeurrTRlGZ0A/525YEnBbfdTCmmg==
+  dependencies:
+    "@sentry/conventions" "^0.36.0"
+    "@sentry/core" "11.18.0"
+
+"@sentry/server-runtime-injection@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/server-runtime-injection/-/server-runtime-injection-11.18.0.tgz#b583d0895304ef1651879be7e7e302e9e6339f8f"
+  integrity sha512-Lwk0lTNWyPiCFKUXZzdVN/3MDddUM1LvOiny5nLXzU1Xe4nlPZCBcZcM0WTE7/v5w5S/COb7sw8SxB7VhbZvJA==
+  dependencies:
+    "@sentry/core" "11.18.0"
+    "@sentry/server-utils" "11.18.0"
+
+"@sentry/server-utils@11.18.0":
+  version "11.18.0"
+  resolved "https://registry.yarnpkg.com/@sentry/server-utils/-/server-utils-11.18.0.tgz#b30ca04967dd45af081f31c17f8c71a5f6c35d76"
+  integrity sha512-1ny+6qT8Hyt9EWplbAcf28wiFS82jiLCGwy8PQeq2IHm8lxsGbRkohAcp3hfRHZUsyiSGOVBcN3ofORLZvxSyg==
+  dependencies:
+    "@opentelemetry/api" "^1.9.1"
+    "@sentry/conventions" "^0.36.0"
+    "@sentry/core" "11.18.0"
 
 "@sinclair/typebox@^0.32.20":
   version "0.32.37"
