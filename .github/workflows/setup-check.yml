@@ -37,7 +37,7 @@ jobs:
 
       # Same steps as update-rss.yml
       - name: Install yarn
-        run: npm install -g yarn@1.22.22
+        run: npm install -g --force yarn@1.22.22
 
       - name: Check yarn version
         run: |

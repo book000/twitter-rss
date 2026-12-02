@@ -27,8 +27,9 @@ jobs:
           node-version-file: .node-version
 
       # Corepack is not bundled with Node.js 25 and later, so install Yarn Classic directly (keep the version in sync with packageManager; setup-check.yml verifies it)
+      # --force: the toolcache of the self-hosted runner can still hold the yarn shim that `corepack enable` created earlier, and without --force npm fails with EEXIST
       - name: Install yarn
-        run: npm install -g yarn@1.22.22
+        run: npm install -g --force yarn@1.22.22
 
       - name: Install apt dependencies
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4
