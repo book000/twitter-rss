@@ -25,7 +25,7 @@
 ## Requirements
 
 - **Node.js** (the version in [`.node-version`](.node-version))
-- **Yarn** 1.22.x
+- **pnpm** (the version in `packageManager` of [`package.json`](package.json))
 - **Xvfb** (the Docker image and the GitHub Actions workflow start it before running; the current code does not launch a browser itself)
 - A Twitter (X.com) account with username/password credentials
 
@@ -44,7 +44,7 @@ cd twitter-rss
 ### 2. Install dependencies
 
 ```bash
-yarn install
+pnpm install
 ```
 
 ### 3. Configure environment variables
@@ -88,12 +88,12 @@ See [Twitter Advanced Search](https://twitter.com/search-advanced) for supported
 
 ### 5. Run
 
-Start Xvfb and then run the tool (`yarn build` executes `src/main.ts` with ts-node and generates the feeds; it does not compile to `dist/`):
+Start Xvfb and then run the tool (`pnpm build` executes `src/main.ts` with ts-node and generates the feeds; it does not compile to `dist/`):
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
-yarn build
+pnpm build
 ```
 
 RSS XML files are saved to the `output/` directory. An `output/index.html` listing all feeds is also generated.
@@ -177,7 +177,7 @@ The repository includes three GitHub Actions workflows:
 
 ### `nodejs-ci.yml` — Continuous Integration
 
-Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint, while skipping `yarn build` because it generates RSS feeds and requires credentials. Feed generation runs in `update-rss.yml`.
+Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint, while skipping `pnpm build` because it generates RSS feeds and requires credentials. Feed generation runs in `update-rss.yml`.
 
 ### `update-rss.yml` — RSS Update and Deployment
 
@@ -234,7 +234,7 @@ On failure, the workflow sends a Discord embed message to the configured webhook
 
 ### `setup-check.yml` — Setup Check
 
-Runs on pull requests (targeting `main`/`master`) that touch `.node-version`, `package.json`, `yarn.lock`, `.github/workflows/update-rss.yml`, or `.github/workflows/setup-check.yml`. Verifies that Node.js and Yarn can be set up the same way as in `update-rss.yml` and that `yarn install --frozen-lockfile` succeeds. It uses neither secrets nor the self-hosted runner.
+Runs on pull requests (targeting `main`/`master`) that touch `.node-version`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.github/workflows/update-rss.yml`, or `.github/workflows/setup-check.yml`. Verifies that Node.js and pnpm can be set up the same way as in `update-rss.yml` and that `pnpm install --frozen-lockfile` succeeds. It uses neither secrets nor the self-hosted runner.
 
 ## Architecture
 
@@ -252,13 +252,14 @@ twitter-rss/
 │   ├── apt-packages.txt        # apt dependencies for self-hosted runner
 │   └── workflows/
 │       ├── nodejs-ci.yml       # CI: compile + lint check
-│       ├── setup-check.yml     # PR check: Node.js / Yarn setup
+│       ├── setup-check.yml     # PR check: Node.js / pnpm setup
 │       └── update-rss.yml      # RSS update + GitHub Pages deployment
 ├── Dockerfile                  # Docker image (zenika/alpine-chrome based)
 ├── docker-compose.yml          # Docker Compose for local container usage
-├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + yarn build)
+├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + pnpm build)
 ├── template.html               # HTML template for output/index.html
 ├── .node-version               # Node.js version used locally and in CI
+├── pnpm-workspace.yaml         # pnpm settings
 ├── tsconfig.json               # TypeScript compiler settings
 ├── eslint.config.mjs           # ESLint configuration
 └── .prettierrc.yml             # Prettier configuration
@@ -277,31 +278,31 @@ twitter-rss/
 
 ```bash
 # Install dependencies
-yarn install
+pnpm install
 
 # Run with hot reload (development)
-yarn dev
+pnpm dev
 
 # Build and run (TypeScript via ts-node)
-yarn build
+pnpm build
 
 # Compile TypeScript to dist/ (no execution)
-yarn compile
+pnpm compile
 
 # Type-check only (no emit)
-yarn compile:test
+pnpm compile:test
 
 # Run the index-rendering regression test
 node --test test/generate-list.test.mjs
 
 # Run compiled output from dist/
-yarn start
+pnpm start
 
 # Lint (Prettier + ESLint + TypeScript, runs in parallel)
-yarn lint
+pnpm lint
 
 # Auto-fix formatting and linting issues
-yarn fix
+pnpm fix
 ```
 
 **TypeScript configuration:**

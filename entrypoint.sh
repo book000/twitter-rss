@@ -15,4 +15,4 @@ X11VNC_PID=$!
 
 rm -rf /data/userdata/Singleton* || true
 
-yarn build
+pnpm build

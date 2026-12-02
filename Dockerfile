@@ -1,7 +1,15 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+
 FROM zenika/alpine-chrome:with-puppeteer-xvfb AS runner
 
-# hadolint ignore=DL3002
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME/bin:$PATH"
+
+# hadolint ignore=DL3002,DL3066
 USER root
+
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 
 # hadolint ignore=DL3018
 RUN apk upgrade --no-cache --available && \
@@ -16,11 +24,9 @@ RUN apk upgrade --no-cache --available && \
 
 WORKDIR /app
 
-COPY package.json yarn.lock ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN echo network-timeout 600000 > .yarnrc && \
-  yarn install --frozen-lockfile && \
-  yarn cache clean
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY src/ src/
 COPY tsconfig.json .
