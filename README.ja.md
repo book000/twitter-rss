@@ -25,7 +25,7 @@
 ## 動作要件
 
 - **Node.js**（[`.node-version`](.node-version) に記載のバージョン）
-- **Yarn** 1.22.x
+- **pnpm**（[`package.json`](package.json) の `packageManager` のバージョン）
 - **Xvfb**（Docker イメージと GitHub Actions ワークフローが実行前に起動します。現在のコード自体はブラウザを起動しません）
 - ユーザー名・パスワードでログインできる Twitter (X.com) アカウント
 
@@ -44,7 +44,7 @@ cd twitter-rss
 ### 2. 依存関係のインストール
 
 ```bash
-yarn install
+pnpm install
 ```
 
 ### 3. 環境変数の設定
@@ -88,12 +88,12 @@ SEARCH_WORD_PATH=data/searches.json
 
 ### 5. 実行
 
-Xvfb を起動してからツールを実行します（`yarn build` は ts-node で `src/main.ts` を実行してフィードを生成します。`dist/` へのコンパイルは行いません）：
+Xvfb を起動してからツールを実行します（`pnpm build` は ts-node で `src/main.ts` を実行してフィードを生成します。`dist/` へのコンパイルは行いません）：
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
-yarn build
+pnpm build
 ```
 
 RSS XML ファイルは `output/` ディレクトリに保存されます。全フィードを一覧する `output/index.html` も生成されます。
@@ -177,7 +177,7 @@ Docker イメージは [`zenika/alpine-chrome:with-puppeteer-xvfb`](https://gith
 
 ### `nodejs-ci.yml` — 継続的インテグレーション
 
-`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。`yarn build` は RSS フィードを生成し認証情報を必要とするため実行しません。フィードの生成は `update-rss.yml` で行います。
+`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。`pnpm build` は RSS フィードを生成し認証情報を必要とするため実行しません。フィードの生成は `update-rss.yml` で行います。
 
 ### `update-rss.yml` — RSS 更新とデプロイ
 
@@ -234,7 +234,7 @@ gh secret set TWITTER_COOKIES_JSON --body "$(cat data/twitter-cookies.json)"
 
 ### `setup-check.yml` — セットアップチェック
 
-`main`/`master` を対象とし、`.node-version`、`package.json`、`yarn.lock`、`.github/workflows/update-rss.yml`、`.github/workflows/setup-check.yml` を変更するプルリクエストで実行されます。`update-rss.yml` と同じ方法で Node.js・Yarn をセットアップでき、`yarn install --frozen-lockfile` が成功することを検証します。シークレットもセルフホストランナーも使用しません。
+`main`/`master` を対象とし、`.node-version`、`package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`.github/workflows/update-rss.yml`、`.github/workflows/setup-check.yml` を変更するプルリクエストで実行されます。`update-rss.yml` と同じ方法で Node.js・pnpm をセットアップでき、`pnpm install --frozen-lockfile` が成功することを検証します。シークレットもセルフホストランナーも使用しません。
 
 ## アーキテクチャ
 
@@ -252,13 +252,14 @@ twitter-rss/
 │   ├── apt-packages.txt        # セルフホストランナー用 apt 依存パッケージ
 │   └── workflows/
 │       ├── nodejs-ci.yml       # CI：コンパイル・Lint チェック
-│       ├── setup-check.yml     # PR チェック：Node.js / Yarn のセットアップ
+│       ├── setup-check.yml     # PR チェック：Node.js / pnpm のセットアップ
 │       └── update-rss.yml      # RSS 更新・GitHub Pages デプロイ
 ├── Dockerfile                  # Docker イメージ（zenika/alpine-chrome ベース）
 ├── docker-compose.yml          # ローカルコンテナ実行用 Docker Compose
-├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + yarn build）
+├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + pnpm build）
 ├── template.html               # output/index.html 用 HTML テンプレート
 ├── .node-version               # ローカルと CI で使用する Node.js バージョン
+├── pnpm-workspace.yaml         # pnpm 設定
 ├── tsconfig.json               # TypeScript コンパイラ設定
 ├── eslint.config.mjs           # ESLint 設定
 └── .prettierrc.yml             # Prettier 設定
@@ -277,31 +278,31 @@ twitter-rss/
 
 ```bash
 # 依存関係のインストール
-yarn install
+pnpm install
 
 # ホットリロード付きで実行（開発用）
-yarn dev
+pnpm dev
 
 # ビルドして実行（ts-node 経由）
-yarn build
+pnpm build
 
 # TypeScript を dist/ にコンパイルのみ（実行しない）
-yarn compile
+pnpm compile
 
 # 型チェックのみ（出力なし）
-yarn compile:test
+pnpm compile:test
 
 # インデックス生成の回帰テストを実行
 node --test test/generate-list.test.mjs
 
 # dist/ のコンパイル済み出力を実行
-yarn start
+pnpm start
 
 # Lint チェック（Prettier + ESLint + TypeScript、並列実行）
-yarn lint
+pnpm lint
 
 # フォーマット・Lint の自動修正
-yarn fix
+pnpm fix
 ```
 
 **TypeScript 設定：**

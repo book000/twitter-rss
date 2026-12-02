@@ -26,9 +26,11 @@ jobs:
         with:
           node-version-file: .node-version
 
-      # Corepack is not bundled with Node.js 25 and later, so install Yarn Classic directly (keep the version in sync with packageManager; setup-check.yml verifies it)
-      - name: Install yarn
-        run: npm install -g yarn@1.22.22
+      # The self-hosted runner has no system Node.js and the self-installer of pnpm/action-setup needs it, so Node.js is set up first; the pnpm version comes from packageManager in package.json
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
 
       - name: Install apt dependencies
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4
@@ -41,7 +43,7 @@ jobs:
             fc-cache -fv
 
       - name: Install nodejs dependencies
-        run: yarn
+        run: pnpm install --frozen-lockfile
 
       # The session lives only on the runner: Actions caches of a public repository are readable from fork PR workflows
       - name: Restore Twitter cookies from runner state
@@ -124,7 +126,7 @@ jobs:
           # The shell runs with -e, so cleanup must be a trap to run after a failed build
           trap 'kill "$XVFB_PID" 2>/dev/null || true; wait "$XVFB_PID" 2>/dev/null || true' EXIT
           export DISPLAY=:99
-          yarn build
+          pnpm build
         env:
           TWITTER_USERNAME: ${{ secrets.TWITTER_USERNAME }}
           TWITTER_PASSWORD: ${{ secrets.TWITTER_PASSWORD }}

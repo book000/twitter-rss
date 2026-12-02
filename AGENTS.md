@@ -19,18 +19,18 @@ Generates RSS 2.0 feeds from Twitter (X.com) search results. For every entry of 
 ## Commands
 
 ```bash
-yarn install        # install dependencies
-yarn dev            # run src/main.ts with ts-node-dev (hot reload)
-yarn build          # run src/main.ts with ts-node, i.e. generate the RSS; it does NOT compile
-yarn compile        # tsc: compile to dist/
-yarn compile:test   # tsc --noEmit
-yarn start          # run the compiled dist/main.js
-yarn lint           # prettier --check src + eslint + tsc, in parallel
-yarn fix            # prettier --write src + eslint --fix
+pnpm install        # install dependencies
+pnpm dev            # run src/main.ts with ts-node-dev (hot reload)
+pnpm build          # run src/main.ts with ts-node, i.e. generate the RSS; it does NOT compile
+pnpm compile        # tsc: compile to dist/
+pnpm compile:test   # tsc --noEmit
+pnpm start          # run the compiled dist/main.js
+pnpm lint           # prettier --check src + eslint + tsc, in parallel
+pnpm fix            # prettier --write src + eslint --fix
 node --test test/generate-list.test.mjs  # focused index-rendering regression test
 ```
 
-Run the focused Node.js test, `yarn lint`, and `yarn compile` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and Yarn in `package.json` (`packageManager`).
+Run the focused Node.js test, `pnpm lint`, and `pnpm compile` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and pnpm in `package.json` (`packageManager`).
 
 ## Structure
 
@@ -42,10 +42,11 @@ Run the focused Node.js test, `yarn lint`, and `yarn compile` before committing.
 - `test/generate-list.test.mjs`: focused index-rendering regression test using Node.js's built-in test runner.
 - `data/searches.json`: search queries (tracked in Git); other files under `data/` are git-ignored.
 - `template.html`: template of `output/index.html`.
-- `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`: container run on `zenika/alpine-chrome:with-puppeteer-xvfb` with Xvfb and x11vnc (VNC port 5910).
+- `pnpm-workspace.yaml`: pnpm settings (`minimumReleaseAgeExclude` for `@book000/*`); no `allowBuilds` because no dependency needs a lifecycle script.
+- `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`: container run on `zenika/alpine-chrome:with-puppeteer-xvfb` with Xvfb and x11vnc (VNC port 5910). pnpm is copied from the `ghcr.io/pnpm/pnpm` image.
 - `.github/workflows/nodejs-ci.yml`: reusable Node.js CI from `book000/templates` (compile and lint); application `build` is disabled because it requires Twitter credentials.
-- `.github/workflows/update-rss.yml`: hourly RSS generation on a self-hosted runner, then GitHub Pages deployment; failures notify a Discord webhook. `data/twitter-cookies.json` is copied to and from the runner-local state directory (`${XDG_STATE_HOME:-$HOME/.local/state}/twitter-rss`, never the Actions cache) before and after the `Update RSS` step. Restored and bootstrapped workspace cookie files are restricted to mode `0600`. Yarn Classic is installed with `npm install -g yarn@1.22.22` because Node.js 25+ does not bundle Corepack.
-- `.github/workflows/setup-check.yml`: on pull requests, checks the Node.js / Yarn setup. Keep its setup steps in sync with `update-rss.yml` (including the Yarn version, which must equal `packageManager` in `package.json`).
+- `.github/workflows/update-rss.yml`: hourly RSS generation on a self-hosted runner, then GitHub Pages deployment; failures notify a Discord webhook. `data/twitter-cookies.json` is copied to and from the runner-local state directory (`${XDG_STATE_HOME:-$HOME/.local/state}/twitter-rss`, never the Actions cache) before and after the `Update RSS` step. Restored and bootstrapped workspace cookie files are restricted to mode `0600`. pnpm is set up with `pnpm/action-setup` after Node.js (the self-hosted runner has no system Node.js), and its version comes from `packageManager`.
+- `.github/workflows/setup-check.yml`: on pull requests, checks the Node.js / pnpm setup. Keep its setup steps in sync with `update-rss.yml` (its pnpm version check compares against `packageManager` in `package.json`).
 
 ## Conventions
 
