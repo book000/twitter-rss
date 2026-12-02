@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@book000/eslint-config':
-        specifier: 1.18.0
-        version: 1.18.0(eslint@10.16.0(supports-color@2.0.0))(supports-color@2.0.0)(typescript@6.0.3)
+        specifier: 1.18.1
+        version: 1.18.1(eslint@10.16.0(supports-color@2.0.0))(supports-color@2.0.0)(typescript@6.0.3)
       '@book000/node-utils':
         specifier: 1.26.56
         version: 1.26.56
@@ -242,8 +242,8 @@ importers:
 
 packages:
 
-  '@book000/eslint-config@1.18.0':
-    resolution: {integrity: sha512-UeaLUsacaBytEMaoUlz202nTPJOdfd0iiwDLup2UzTCGSoBhcvZHgeAAeEP38PbS7swL+GdPgvYk18XQHbhuMA==}
+  '@book000/eslint-config@1.18.1':
+    resolution: {integrity: sha512-DyELYqi4jQVophIAB/Lzcj9dSVCyE2samChgLC7ALfnX7vz8fC/eaVzBZQCJjPNiVbF+TkAMIKXyX2v2WJVlgw==}
     peerDependencies:
       eslint: ^10.4.0
 
@@ -1884,7 +1884,7 @@ packages:
 
 snapshots:
 
-  '@book000/eslint-config@1.18.0(eslint@10.16.0(supports-color@2.0.0))(supports-color@2.0.0)(typescript@6.0.3)':
+  '@book000/eslint-config@1.18.1(eslint@10.16.0(supports-color@2.0.0))(supports-color@2.0.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0(supports-color@2.0.0))(supports-color@2.0.0)(typescript@6.0.3)
       eslint: 10.16.0(supports-color@2.0.0)
