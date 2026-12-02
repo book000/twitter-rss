@@ -234,7 +234,7 @@ gh secret set TWITTER_COOKIES_JSON --body "$(cat data/twitter-cookies.json)"
 
 ### `setup-check.yml` — セットアップチェック
 
-`main`/`master` を対象とし、`.node-version`、`package.json`、`yarn.lock`、`.github/workflows/update-rss.yml`、`.github/workflows/setup-check.yml` を変更するプルリクエストで実行されます。`update-rss.yml` と同じ方法で Node.js・Corepack・Yarn をセットアップでき、`yarn install --frozen-lockfile` が成功することを検証します。シークレットもセルフホストランナーも使用しません。
+`main`/`master` を対象とし、`.node-version`、`package.json`、`yarn.lock`、`.github/workflows/update-rss.yml`、`.github/workflows/setup-check.yml` を変更するプルリクエストで実行されます。`update-rss.yml` と同じ方法で Node.js・Yarn をセットアップでき、`yarn install --frozen-lockfile` が成功することを検証します。シークレットもセルフホストランナーも使用しません。
 
 ## アーキテクチャ
 
@@ -252,7 +252,7 @@ twitter-rss/
 │   ├── apt-packages.txt        # セルフホストランナー用 apt 依存パッケージ
 │   └── workflows/
 │       ├── nodejs-ci.yml       # CI：コンパイル・Lint チェック
-│       ├── setup-check.yml     # PR チェック：Node.js / Corepack / Yarn のセットアップ
+│       ├── setup-check.yml     # PR チェック：Node.js / Yarn のセットアップ
 │       └── update-rss.yml      # RSS 更新・GitHub Pages デプロイ
 ├── Dockerfile                  # Docker イメージ（zenika/alpine-chrome ベース）
 ├── docker-compose.yml          # ローカルコンテナ実行用 Docker Compose

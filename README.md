@@ -234,7 +234,7 @@ On failure, the workflow sends a Discord embed message to the configured webhook
 
 ### `setup-check.yml` — Setup Check
 
-Runs on pull requests (targeting `main`/`master`) that touch `.node-version`, `package.json`, `yarn.lock`, `.github/workflows/update-rss.yml`, or `.github/workflows/setup-check.yml`. Verifies that Node.js, Corepack and Yarn can be set up the same way as in `update-rss.yml` and that `yarn install --frozen-lockfile` succeeds. It uses neither secrets nor the self-hosted runner.
+Runs on pull requests (targeting `main`/`master`) that touch `.node-version`, `package.json`, `yarn.lock`, `.github/workflows/update-rss.yml`, or `.github/workflows/setup-check.yml`. Verifies that Node.js and Yarn can be set up the same way as in `update-rss.yml` and that `yarn install --frozen-lockfile` succeeds. It uses neither secrets nor the self-hosted runner.
 
 ## Architecture
 
@@ -252,7 +252,7 @@ twitter-rss/
 │   ├── apt-packages.txt        # apt dependencies for self-hosted runner
 │   └── workflows/
 │       ├── nodejs-ci.yml       # CI: compile + lint check
-│       ├── setup-check.yml     # PR check: Node.js / Corepack / Yarn setup
+│       ├── setup-check.yml     # PR check: Node.js / Yarn setup
 │       └── update-rss.yml      # RSS update + GitHub Pages deployment
 ├── Dockerfile                  # Docker image (zenika/alpine-chrome based)
 ├── docker-compose.yml          # Docker Compose for local container usage

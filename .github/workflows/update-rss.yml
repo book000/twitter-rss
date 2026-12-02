@@ -26,11 +26,9 @@ jobs:
         with:
           node-version-file: .node-version
 
-      # Corepack is not bundled with Node.js 25 and later, so install it explicitly before enabling it
-      - name: Enable corepack (yarn)
-        run: |
-          npm install -g corepack@0.36.0
-          corepack enable
+      # Corepack is not bundled with Node.js 25 and later, so install Yarn Classic directly (keep the version in sync with packageManager; setup-check.yml verifies it)
+      - name: Install yarn
+        run: npm install -g yarn@1.22.22
 
       - name: Install apt dependencies
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4
