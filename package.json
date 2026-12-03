@@ -8,9 +8,8 @@
   "main": "dist/main.js",
   "repository": "git@github.com:book000/twitter-rss.git",
   "scripts": {
-    "build": "ts-node -r tsconfig-paths/register ./src/main.ts",
     "dev": "ts-node-dev -r tsconfig-paths/register ./src/main.ts",
-    "start": "node ./dist/main.js",
+    "start": "ts-node -r tsconfig-paths/register ./src/main.ts",
     "compile": "tsc -p .",
     "compile:test": "tsc -p . --noEmit",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",

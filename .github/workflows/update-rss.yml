@@ -123,10 +123,10 @@ jobs:
           rm -rf data/userdata/Singleton* || true
           Xvfb :99 -ac -screen 0 600x1000x16 -listen tcp &
           XVFB_PID=$!
-          # The shell runs with -e, so cleanup must be a trap to run after a failed build
+          # The shell runs with -e, so cleanup must be a trap to run after a failed run
           trap 'kill "$XVFB_PID" 2>/dev/null || true; wait "$XVFB_PID" 2>/dev/null || true' EXIT
           export DISPLAY=:99
-          pnpm build
+          pnpm start
         env:
           TWITTER_USERNAME: ${{ secrets.TWITTER_USERNAME }}
           TWITTER_PASSWORD: ${{ secrets.TWITTER_PASSWORD }}
