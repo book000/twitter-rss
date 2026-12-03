@@ -234,8 +234,8 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
       twitter-openapi-typescript:
-        specifier: 0.1.9
-        version: 0.1.9
+        specifier: 0.1.10
+        version: 0.1.10
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1741,11 +1741,11 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  twitter-openapi-typescript-generated@0.1.9:
-    resolution: {integrity: sha512-1GYvitLD/Apx72s+EBs06KDiMhhkVZDU/SnbjMDXHqEKo4s3smgDa39iroFdGIltnMkVhgbwInaob6sLWEjzZw==}
+  twitter-openapi-typescript-generated@0.1.10:
+    resolution: {integrity: sha512-57oMknqqwZ8iZZgv55jHhW38u8IMxlulTUZyzgl+wqhT72MDaTFuzLfOS9yqdJovzUyiHfMAtkSpyIj/TDzMng==}
 
-  twitter-openapi-typescript@0.1.9:
-    resolution: {integrity: sha512-HcYPxswFh5hFj6/NaTgCkXhX7ZlziI+VeeTmqLZZT05v8dQLNbtGXv0nNIRp/dacfOIcU/bgvcPXCRwLXWK4GA==}
+  twitter-openapi-typescript@0.1.10:
+    resolution: {integrity: sha512-zpOyOlnegpxn+pelu2eJ6W2xevKeNvKJ1sJG8fpYIdBDf/l6Cnj1ipQE6S3TbKZHaEhvZRZeKJuyNQEQdxFRKg==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -3368,11 +3368,11 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  twitter-openapi-typescript-generated@0.1.9: {}
+  twitter-openapi-typescript-generated@0.1.10: {}
 
-  twitter-openapi-typescript@0.1.9:
+  twitter-openapi-typescript@0.1.10:
     dependencies:
-      twitter-openapi-typescript-generated: 0.1.9
+      twitter-openapi-typescript-generated: 0.1.10
       x-client-transaction-id-generater: 0.0.7
 
   type-check@0.4.0:
