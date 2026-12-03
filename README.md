@@ -88,12 +88,12 @@ See [Twitter Advanced Search](https://twitter.com/search-advanced) for supported
 
 ### 5. Run
 
-Start Xvfb and then run the tool (`pnpm build` executes `src/main.ts` with ts-node and generates the feeds; it does not compile to `dist/`):
+Start Xvfb and then run the tool (`pnpm start` executes `src/main.ts` with ts-node and generates the feeds; it does not compile to `dist/`):
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
-pnpm build
+pnpm start
 ```
 
 RSS XML files are saved to the `output/` directory. An `output/index.html` listing all feeds is also generated.
@@ -177,7 +177,7 @@ The repository includes three GitHub Actions workflows:
 
 ### `nodejs-ci.yml` — Continuous Integration
 
-Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint, while skipping `pnpm build` because it generates RSS feeds and requires credentials. Feed generation runs in `update-rss.yml`.
+Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint. CI never runs the application because it requires credentials, and the repository must not define `build` or `generate` scripts, which the template would run. Feed generation runs in `update-rss.yml`.
 
 ### `update-rss.yml` — RSS Update and Deployment
 
@@ -256,7 +256,7 @@ twitter-rss/
 │       └── update-rss.yml      # RSS update + GitHub Pages deployment
 ├── Dockerfile                  # Docker image (zenika/alpine-chrome based)
 ├── docker-compose.yml          # Docker Compose for local container usage
-├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + pnpm build)
+├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + pnpm start)
 ├── template.html               # HTML template for output/index.html
 ├── .node-version               # Node.js version used locally and in CI
 ├── pnpm-workspace.yaml         # pnpm settings
@@ -283,8 +283,8 @@ pnpm install
 # Run with hot reload (development)
 pnpm dev
 
-# Build and run (TypeScript via ts-node)
-pnpm build
+# Generate the feeds (TypeScript via ts-node, needs Twitter credentials)
+pnpm start
 
 # Compile TypeScript to dist/ (no execution)
 pnpm compile
@@ -295,8 +295,8 @@ pnpm compile:test
 # Run the index-rendering regression test
 node --test test/generate-list.test.mjs
 
-# Run compiled output from dist/
-pnpm start
+# Run compiled output from dist/ (after pnpm compile)
+node dist/main.js
 
 # Lint (Prettier + ESLint + TypeScript, runs in parallel)
 pnpm lint

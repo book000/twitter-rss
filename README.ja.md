@@ -88,12 +88,12 @@ SEARCH_WORD_PATH=data/searches.json
 
 ### 5. 実行
 
-Xvfb を起動してからツールを実行します（`pnpm build` は ts-node で `src/main.ts` を実行してフィードを生成します。`dist/` へのコンパイルは行いません）：
+Xvfb を起動してからツールを実行します（`pnpm start` は ts-node で `src/main.ts` を実行してフィードを生成します。`dist/` へのコンパイルは行いません）：
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
-pnpm build
+pnpm start
 ```
 
 RSS XML ファイルは `output/` ディレクトリに保存されます。全フィードを一覧する `output/index.html` も生成されます。
@@ -177,7 +177,7 @@ Docker イメージは [`zenika/alpine-chrome:with-puppeteer-xvfb`](https://gith
 
 ### `nodejs-ci.yml` — 継続的インテグレーション
 
-`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。`pnpm build` は RSS フィードを生成し認証情報を必要とするため実行しません。フィードの生成は `update-rss.yml` で行います。
+`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。アプリケーションは認証情報を必要とするため CI では実行しません。テンプレートが実行してしまう `build` や `generate` スクリプトをこのリポジトリに定義してはいけません。フィードの生成は `update-rss.yml` で行います。
 
 ### `update-rss.yml` — RSS 更新とデプロイ
 
@@ -256,7 +256,7 @@ twitter-rss/
 │       └── update-rss.yml      # RSS 更新・GitHub Pages デプロイ
 ├── Dockerfile                  # Docker イメージ（zenika/alpine-chrome ベース）
 ├── docker-compose.yml          # ローカルコンテナ実行用 Docker Compose
-├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + pnpm build）
+├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + pnpm start）
 ├── template.html               # output/index.html 用 HTML テンプレート
 ├── .node-version               # ローカルと CI で使用する Node.js バージョン
 ├── pnpm-workspace.yaml         # pnpm 設定
@@ -283,8 +283,8 @@ pnpm install
 # ホットリロード付きで実行（開発用）
 pnpm dev
 
-# ビルドして実行（ts-node 経由）
-pnpm build
+# フィードを生成（ts-node 経由、Twitter の認証情報が必要）
+pnpm start
 
 # TypeScript を dist/ にコンパイルのみ（実行しない）
 pnpm compile
@@ -295,8 +295,8 @@ pnpm compile:test
 # インデックス生成の回帰テストを実行
 node --test test/generate-list.test.mjs
 
-# dist/ のコンパイル済み出力を実行
-pnpm start
+# dist/ のコンパイル済み出力を実行（pnpm compile の後）
+node dist/main.js
 
 # Lint チェック（Prettier + ESLint + TypeScript、並列実行）
 pnpm lint
