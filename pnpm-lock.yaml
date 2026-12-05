@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@book000/eslint-config':
-        specifier: 1.18.6
-        version: 1.18.6(eslint@10.16.0)(typescript@6.0.3)
+        specifier: 1.18.7
+        version: 1.18.7(eslint@10.16.0)(typescript@6.0.3)
       '@book000/node-utils':
         specifier: 1.27.3
         version: 1.27.3
@@ -242,8 +242,8 @@ importers:
 
 packages:
 
-  '@book000/eslint-config@1.18.6':
-    resolution: {integrity: sha512-Cq7qQOoDvu+4D3Z5/gHRFmcXdnVPj7DT+M9oWE6A4wv/RbPjTKgEiC9YLbSDft5+6vPlF68omJR6wqrFrqW0zQ==}
+  '@book000/eslint-config@1.18.7':
+    resolution: {integrity: sha512-R6F0pJMD8kyvPW6tG5IQ/mKvtXP7F5cxCEug0WDXTw1RjW8/hyQpJY89ZqBxKZLj/d4Yil/u/UxIiUlAoibiIQ==}
     peerDependencies:
       eslint: ^10.4.0
 
@@ -1880,7 +1880,7 @@ packages:
 
 snapshots:
 
-  '@book000/eslint-config@1.18.6(eslint@10.16.0)(typescript@6.0.3)':
+  '@book000/eslint-config@1.18.7(eslint@10.16.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       eslint: 10.16.0
