@@ -234,8 +234,8 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
       twitter-openapi-typescript:
-        specifier: 0.1.10
-        version: 0.1.10
+        specifier: 0.1.12
+        version: 0.1.12
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1744,8 +1744,8 @@ packages:
   twitter-openapi-typescript-generated@0.1.11:
     resolution: {integrity: sha512-9d74AMA4qCsa4XIvlFYtkVGemI1qNkio1PjDScilOS0qjSm88wHtXSOKQgNznvazXrO30LKa5CPEW/tOa+l/Xw==}
 
-  twitter-openapi-typescript@0.1.10:
-    resolution: {integrity: sha512-zpOyOlnegpxn+pelu2eJ6W2xevKeNvKJ1sJG8fpYIdBDf/l6Cnj1ipQE6S3TbKZHaEhvZRZeKJuyNQEQdxFRKg==}
+  twitter-openapi-typescript@0.1.12:
+    resolution: {integrity: sha512-Rvziw8DPRRmYqsWOYGKF8x4ASH6OeiP3vjsWkAy8PYw/OZL8CSVezIjt9St/FuSvyT+UB/nOq09orUnN/WPrZw==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -3370,7 +3370,7 @@ snapshots:
 
   twitter-openapi-typescript-generated@0.1.11: {}
 
-  twitter-openapi-typescript@0.1.10:
+  twitter-openapi-typescript@0.1.12:
     dependencies:
       twitter-openapi-typescript-generated: 0.1.11
       x-client-transaction-id-generater: 0.0.7
