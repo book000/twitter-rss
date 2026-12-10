@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@book000/eslint-config": "1.18.11",
-    "@book000/node-utils": "1.27.8",
+    "@book000/node-utils": "1.27.9",
     "@the-convocation/twitter-scraper": "0.22.3",
     "@types/node": "26.6.11",
     "@types/tough-cookie": "4.0.5",
