@@ -88,11 +88,12 @@ SEARCH_WORD_PATH=data/searches.json
 
 ### 5. 実行
 
-Xvfb を起動してからツールを実行します（`pnpm start` は ts-node で `src/main.ts` を実行してフィードを生成します。`dist/` へのコンパイルは行いません）：
+一度ビルドし、Xvfb を起動してからツールを実行します（`pnpm start` はコンパイル済みの `dist/main.js` を実行してフィードを生成します。コンパイルは行わないため、先に `pnpm build` を実行してください）：
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
+pnpm build
 pnpm start
 ```
 
@@ -177,7 +178,7 @@ Docker イメージは [`zenika/alpine-chrome:with-puppeteer-xvfb`](https://gith
 
 ### `nodejs-ci.yml` — 継続的インテグレーション
 
-`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。アプリケーションは認証情報を必要とするため CI では実行しません。テンプレートが実行してしまう `build` や `generate` スクリプトをこのリポジトリに定義してはいけません。フィードの生成は `update-rss.yml` で行います。
+`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。アプリケーションは認証情報を必要とするため CI では実行しません。`build` スクリプトはコンパイル（`tsc`）のみを行います。テンプレートが実行してしまう `generate` スクリプトをこのリポジトリに定義してはいけません。フィードの生成は `update-rss.yml` で行います。
 
 ### `update-rss.yml` — RSS 更新とデプロイ
 
@@ -245,7 +246,8 @@ twitter-rss/
 │   └── model/
 │       └── collect-result.ts   # RSS Item インターフェース定義
 ├── test/
-│   └── generate-list.test.mjs  # インデックス生成の回帰テスト
+│   ├── generate-list.test.mjs  # インデックス生成の回帰テスト
+│   └── dockerfile-pnpm.test.mjs # Dockerfile の pnpm タグと packageManager の一致チェック
 ├── data/
 │   └── searches.json           # 検索クエリ設定（キー：ファイル名、値：クエリ）
 ├── .github/
@@ -256,7 +258,7 @@ twitter-rss/
 │       └── update-rss.yml      # RSS 更新・GitHub Pages デプロイ
 ├── Dockerfile                  # Docker イメージ（zenika/alpine-chrome ベース）
 ├── docker-compose.yml          # ローカルコンテナ実行用 Docker Compose
-├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + pnpm start）
+├── entrypoint.sh               # Docker エントリポイント（Xvfb + x11vnc + node dist/main.js）
 ├── template.html               # output/index.html 用 HTML テンプレート
 ├── .node-version               # ローカルと CI で使用する Node.js バージョン
 ├── pnpm-workspace.yaml         # pnpm 設定
@@ -283,20 +285,17 @@ pnpm install
 # ホットリロード付きで実行（開発用）
 pnpm dev
 
-# フィードを生成（ts-node 経由、Twitter の認証情報が必要）
+# コンパイル済みの出力からフィードを生成（先に pnpm build が必要、Twitter の認証情報が必要）
 pnpm start
 
 # TypeScript を dist/ にコンパイルのみ（実行しない）
-pnpm compile
+pnpm build
 
 # 型チェックのみ（出力なし）
 pnpm compile:test
 
 # インデックス生成の回帰テストを実行
-node --test test/generate-list.test.mjs
-
-# dist/ のコンパイル済み出力を実行（pnpm compile の後）
-node dist/main.js
+node --test test/
 
 # Lint チェック（Prettier + ESLint + TypeScript、並列実行）
 pnpm lint

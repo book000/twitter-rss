@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
   - '@book000/*'
+allowBuilds:
+  esbuild: false

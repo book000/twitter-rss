@@ -14,7 +14,8 @@ See `AGENTS.md` for the project overview, commands, structure and conventions. R
 ## Do not flag (intentional)
 
 - Test coverage is focused: the index-rendering regression test uses the built-in Node.js test runner; types, lint and CI also provide checks.
-- `pnpm start` not running compiled output: it runs `src/main.ts` with ts-node to generate the RSS (needs credentials); compiling is `pnpm compile`. A `build` or `generate` script must not be added, because the shared CI template would run it.
+- `pnpm start` not compiling: it runs the compiled `node dist/main.js` to generate the RSS (needs credentials); compiling is `pnpm build`, which is compile-only and what the shared CI template runs. A `generate` script must not be added, because the template would run it.
+- TS imports without `.js` extensions: the package is ESM and internal imports use the `#/` alias; never add `.js` extensions.
 - The 90-day cookie cache (`COOKIE_EXPIRY_DAYS`), and the JA3 / User-Agent coming from different Chrome versions.
 - CI targeting both `main` and `master`.
 - The contents of `data/searches.json` and Renovate dependency PRs.

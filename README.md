@@ -88,11 +88,12 @@ See [Twitter Advanced Search](https://twitter.com/search-advanced) for supported
 
 ### 5. Run
 
-Start Xvfb and then run the tool (`pnpm start` executes `src/main.ts` with ts-node and generates the feeds; it does not compile to `dist/`):
+Build once, start Xvfb, and then run the tool (`pnpm start` runs the compiled `dist/main.js` and generates the feeds; it does not compile, so run `pnpm build` first):
 
 ```bash
 Xvfb :99 -ac -screen 0 600x1000x16 &
 export DISPLAY=:99
+pnpm build
 pnpm start
 ```
 
@@ -177,7 +178,7 @@ The repository includes three GitHub Actions workflows:
 
 ### `nodejs-ci.yml` — Continuous Integration
 
-Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint. CI never runs the application because it requires credentials, and the repository must not define `build` or `generate` scripts, which the template would run. Feed generation runs in `update-rss.yml`.
+Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint. CI never runs the application because it requires credentials, and the `build` script only compiles (`tsc`); the repository must not define a `generate` script, which the template would run. Feed generation runs in `update-rss.yml`.
 
 ### `update-rss.yml` — RSS Update and Deployment
 
@@ -245,7 +246,8 @@ twitter-rss/
 │   └── model/
 │       └── collect-result.ts   # RSS Item interface definition
 ├── test/
-│   └── generate-list.test.mjs  # Index-rendering regression test
+│   ├── generate-list.test.mjs  # Index-rendering regression test
+│   └── dockerfile-pnpm.test.mjs # Dockerfile pnpm tag vs packageManager check
 ├── data/
 │   └── searches.json           # Search query configuration (key: filename, value: query)
 ├── .github/
@@ -256,7 +258,7 @@ twitter-rss/
 │       └── update-rss.yml      # RSS update + GitHub Pages deployment
 ├── Dockerfile                  # Docker image (zenika/alpine-chrome based)
 ├── docker-compose.yml          # Docker Compose for local container usage
-├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + pnpm start)
+├── entrypoint.sh               # Docker entrypoint (Xvfb + x11vnc + node dist/main.js)
 ├── template.html               # HTML template for output/index.html
 ├── .node-version               # Node.js version used locally and in CI
 ├── pnpm-workspace.yaml         # pnpm settings
@@ -283,20 +285,17 @@ pnpm install
 # Run with hot reload (development)
 pnpm dev
 
-# Generate the feeds (TypeScript via ts-node, needs Twitter credentials)
+# Generate the feeds from the compiled output (run pnpm build first, needs Twitter credentials)
 pnpm start
 
 # Compile TypeScript to dist/ (no execution)
-pnpm compile
+pnpm build
 
 # Type-check only (no emit)
 pnpm compile:test
 
 # Run the index-rendering regression test
-node --test test/generate-list.test.mjs
-
-# Run compiled output from dist/ (after pnpm compile)
-node dist/main.js
+node --test test/
 
 # Lint (Prettier + ESLint + TypeScript, runs in parallel)
 pnpm lint

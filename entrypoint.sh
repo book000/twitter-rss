@@ -15,4 +15,16 @@ X11VNC_PID=$!
 
 rm -rf /data/userdata/Singleton* || true
 
-pnpm start
+# Keep node a background child: exec or a foreground child would skip the EXIT trap (Xvfb / x11vnc cleanup).
+terminated=0
+node dist/main.js &
+APP_PID=$!
+trap 'terminated=1; kill -TERM "$APP_PID" 2>/dev/null || true' TERM INT
+wait "$APP_PID"
+status=$?
+if [ "$terminated" -eq 1 ]; then
+    # A signal interrupts the first wait; wait again for node's real status.
+    wait "$APP_PID"
+    status=$?
+fi
+exit "$status"

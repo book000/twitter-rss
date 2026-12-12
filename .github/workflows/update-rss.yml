@@ -45,6 +45,10 @@ jobs:
       - name: Install nodejs dependencies
         run: pnpm install --frozen-lockfile
 
+      # start runs the compiled output only, so dist/ must exist before the Update RSS step
+      - name: Build
+        run: pnpm build
+
       # The session lives only on the runner: Actions caches of a public repository are readable from fork PR workflows
       - name: Restore Twitter cookies from runner state
         run: |
