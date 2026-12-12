@@ -1,15 +1,34 @@
-FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+FROM ghcr.io/pnpm/pnpm:12.28.0-alpine AS pnpm
 
-FROM zenika/alpine-chrome:with-puppeteer-xvfb AS runner
+FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 
-# hadolint ignore=DL3002,DL3066
-USER root
-
 COPY --from=pnpm /opt/pnpm /opt/pnpm
 RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+FROM base AS builder
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+
+COPY tsconfig.json ./
+COPY src src
+
+RUN pnpm run build
+
+FROM base AS prod-deps
+
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --prod
+
+FROM zenika/alpine-chrome:with-puppeteer-xvfb AS runner
+
+# hadolint ignore=DL3002,DL3066
+USER root
 
 # hadolint ignore=DL3018
 RUN apk upgrade --no-cache --available && \
@@ -24,12 +43,9 @@ RUN apk upgrade --no-cache --available && \
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-
-COPY src/ src/
-COPY tsconfig.json .
+COPY --from=prod-deps /app/package.json ./package.json
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
 
 COPY entrypoint.sh .
 RUN chmod +x entrypoint.sh

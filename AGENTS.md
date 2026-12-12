@@ -20,16 +20,16 @@ Generates RSS 2.0 feeds from Twitter (X.com) search results. For every entry of 
 
 ```bash
 pnpm install        # install dependencies
-pnpm dev            # run src/main.ts with ts-node-dev (hot reload)
-pnpm start          # run src/main.ts with ts-node, i.e. generate the RSS (needs Twitter credentials); it does NOT compile
-pnpm compile        # tsc: compile to dist/
+pnpm dev            # run src/main.ts with tsx watch (hot reload)
+pnpm start          # node dist/main.js, i.e. generate the RSS from the compiled output (needs Twitter credentials); it does NOT compile, run `pnpm build` first
+pnpm build          # tsc -p .: compile to dist/
 pnpm compile:test   # tsc --noEmit
 pnpm lint           # prettier --check src + eslint + tsc, in parallel
 pnpm fix            # prettier --write src + eslint --fix
-node --test test/generate-list.test.mjs  # focused index-rendering regression test
+node --test test/   # focused regression tests (test/generate-list.test.mjs, test/dockerfile-pnpm.test.mjs)
 ```
 
-Run the focused Node.js test, `pnpm lint`, and `pnpm compile` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and pnpm in `package.json` (`packageManager`).
+Run `node --test test/`, `pnpm lint`, and `pnpm build` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and pnpm in `package.json` (`packageManager`).
 
 ## Structure
 
@@ -37,14 +37,16 @@ Run the focused Node.js test, `pnpm lint`, and `pnpm compile` before committing.
   - `sanitizeFileName()` turns a `data/searches.json` key into a safe file name (path traversal defense). Do not weaken it.
   - Cookie cache expiry is `COOKIE_EXPIRY_DAYS` (90). CI refreshes `savedAt` on every run, so the effective expiry is 90 days after the last run that saved the session (successful or not). Cached cookies are probed once per run with a search request: an HTTP 401 discards the cache and triggers a fresh login, while any other probe error fails the run. Any failed search also makes the run exit 1, so the workflow notifies Discord and skips deployment.
   - The JA3 fingerprint and the User-Agent are hard-coded in `cycleTLSFetchWithProxy` and intentionally come from different Chrome versions.
+- The package is ESM (`"type": "module"`) and run with `tsx` in development. Internal imports use the `#/` alias (`package.json` `imports` `#/*` -> `./dist/*.js`, `tsconfig.json` `paths` `#/*` -> `./src/*`); never add `.js` extensions to TS imports.
 - `src/model/collect-result.ts`: RSS `Item` interface.
 - `test/generate-list.test.mjs`: focused index-rendering regression test using Node.js's built-in test runner.
+- `test/dockerfile-pnpm.test.mjs`: asserts that the pnpm tag in the `Dockerfile` equals `packageManager` in `package.json`.
 - `data/searches.json`: search queries (tracked in Git); other files under `data/` are git-ignored.
 - `template.html`: template of `output/index.html`.
-- `pnpm-workspace.yaml`: pnpm settings (`minimumReleaseAgeExclude` for `@book000/*`); no `allowBuilds` because no dependency needs a lifecycle script.
-- `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`: container run on `zenika/alpine-chrome:with-puppeteer-xvfb` with Xvfb and x11vnc (VNC port 5910). pnpm is copied from the `ghcr.io/pnpm/pnpm` image.
-- `.github/workflows/nodejs-ci.yml`: reusable Node.js CI from `book000/templates` (compile and lint); CI never runs the application because it requires Twitter credentials, so do not add a `build` or `generate` script (the template would run it).
-- `.github/workflows/update-rss.yml`: hourly RSS generation on a self-hosted runner, then GitHub Pages deployment; failures notify a Discord webhook. `data/twitter-cookies.json` is copied to and from the runner-local state directory (`${XDG_STATE_HOME:-$HOME/.local/state}/twitter-rss`, never the Actions cache) before and after the `Update RSS` step. Restored and bootstrapped workspace cookie files are restricted to mode `0600`. pnpm is set up with `pnpm/action-setup` after Node.js (the self-hosted runner has no system Node.js), and its version comes from `packageManager`.
+- `pnpm-workspace.yaml`: pnpm settings (`minimumReleaseAgeExclude` for `@book000/*`); `allowBuilds: { esbuild: false }` because the dev-only `tsx` pulls in esbuild, whose install script is not needed (its binary comes from the optional platform package) and pnpm otherwise fails with `ERR_PNPM_IGNORED_BUILDS` (e.g. in the Docker builder stage).
+- `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`: container run on `zenika/alpine-chrome:with-puppeteer-xvfb` with Xvfb and x11vnc (VNC port 5910). The `Dockerfile` is multi-stage (the stages run `pnpm install` directly, not `pnpm fetch`, because `pnpm fetch` followed by `--offline --prod` leaves devDependencies in the virtual store): a pnpm base (copied from the `ghcr.io/pnpm/pnpm` image), a builder that runs `pnpm run build`, a prod-deps stage with a `--prod` install, and the runner, which contains only the production `node_modules`, `dist/`, `template.html` and `entrypoint.sh` (no pnpm, TypeScript or `src`). `entrypoint.sh` runs `node dist/main.js` in the background and forwards TERM/INT so the EXIT trap still cleans up Xvfb and x11vnc.
+- `.github/workflows/nodejs-ci.yml`: reusable Node.js CI from `book000/templates` (build and lint); `build` is compile-only and is what the CI runs. CI never runs the application because it requires Twitter credentials, so do not add a `generate` script (the template would run it).
+- `.github/workflows/update-rss.yml`: hourly RSS generation on a self-hosted runner, then GitHub Pages deployment (`pnpm build` runs after the install and before `pnpm start`); failures notify a Discord webhook. `data/twitter-cookies.json` is copied to and from the runner-local state directory (`${XDG_STATE_HOME:-$HOME/.local/state}/twitter-rss`, never the Actions cache) before and after the `Update RSS` step. Restored and bootstrapped workspace cookie files are restricted to mode `0600`. pnpm is set up with `pnpm/action-setup` after Node.js (the self-hosted runner has no system Node.js), and its version comes from `packageManager`.
 - `.github/workflows/setup-check.yml`: on pull requests, checks the Node.js / pnpm setup. Keep its setup steps in sync with `update-rss.yml` (its pnpm version check compares against `packageManager` in `package.json`).
 
 ## Conventions
