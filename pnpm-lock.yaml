@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@book000/node-utils':
-        specifier: 1.27.13
-        version: 1.27.13
+        specifier: 1.27.14
+        version: 1.27.14
       '@the-convocation/twitter-scraper':
         specifier: 0.22.3
         version: 0.22.3(cycletls@2.0.5)
@@ -242,8 +242,8 @@ packages:
     peerDependencies:
       eslint: ^10.4.0
 
-  '@book000/node-utils@1.27.13':
-    resolution: {integrity: sha512-+7I8OPCgxUx70OTkgIdZo9dPz/xnYa46fqtayFgeWy9ZZZyBr9OlQf1RiJ3g+G4GhaIcQNGIgh+3FSLpTOFkKA==}
+  '@book000/node-utils@1.27.14':
+    resolution: {integrity: sha512-h+LayPXx3KuOqmCffNM+SMFx51XOe7a1JlO8LH7bI9jaDDTptm/c7k3ztlrsaL3YncEixmNo5uBnnbm/TW4Kyw==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1823,7 +1823,7 @@ snapshots:
       - ts-declaration-location
       - typescript
 
-  '@book000/node-utils@1.27.13':
+  '@book000/node-utils@1.27.14':
     dependencies:
       '@sentry/node': 11.25.0
       cycle: 1.0.3
