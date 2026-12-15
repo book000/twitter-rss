@@ -21,7 +21,7 @@
     "build": "tsc -p ."
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.16",
+    "@book000/eslint-config": "1.18.17",
     "@types/node": "26.6.12",
     "@types/tough-cookie": "4.0.5",
     "eslint": "10.17.0",
