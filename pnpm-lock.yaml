@@ -207,8 +207,8 @@ importers:
         specifier: 5.0.1
         version: 5.0.1
       twitter-openapi-typescript:
-        specifier: 0.1.12
-        version: 0.1.12
+        specifier: 0.1.13
+        version: 0.1.13
     devDependencies:
       '@book000/eslint-config':
         specifier: 1.18.23
@@ -1683,11 +1683,11 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  twitter-openapi-typescript-generated@0.1.11:
-    resolution: {integrity: sha512-9d74AMA4qCsa4XIvlFYtkVGemI1qNkio1PjDScilOS0qjSm88wHtXSOKQgNznvazXrO30LKa5CPEW/tOa+l/Xw==}
+  twitter-openapi-typescript-generated@0.1.13:
+    resolution: {integrity: sha512-FtTmv5FXU7TgGBI785dLzsoikGVuY32NoHmm1FBwikdKdxyLMg22TN02IdMBQTKI/zauDlNERwktsM4onRj2WQ==}
 
-  twitter-openapi-typescript@0.1.12:
-    resolution: {integrity: sha512-Rvziw8DPRRmYqsWOYGKF8x4ASH6OeiP3vjsWkAy8PYw/OZL8CSVezIjt9St/FuSvyT+UB/nOq09orUnN/WPrZw==}
+  twitter-openapi-typescript@0.1.13:
+    resolution: {integrity: sha512-3YaJWPJLgoZG22+bYHwoVPNDdbvqXv0cLf4+8W/9Ij07VQvBrpHqu3VuGFQ4FzWgBLHZdvBfIbP5ZrsOrf8GkQ==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -3194,11 +3194,11 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  twitter-openapi-typescript-generated@0.1.11: {}
+  twitter-openapi-typescript-generated@0.1.13: {}
 
-  twitter-openapi-typescript@0.1.12:
+  twitter-openapi-typescript@0.1.13:
     dependencies:
-      twitter-openapi-typescript-generated: 0.1.11
+      twitter-openapi-typescript-generated: 0.1.13
       x-client-transaction-id-generater: 0.0.7
 
   type-check@0.4.0:

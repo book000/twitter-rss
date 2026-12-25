@@ -43,6 +43,6 @@
     "fast-xml-builder": "1.3.2",
     "fast-xml-parser": "5.12.1",
     "headers-polyfill": "5.0.1",
-    "twitter-openapi-typescript": "0.1.12"
+    "twitter-openapi-typescript": "0.1.13"
   }
 }
