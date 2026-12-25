@@ -1,0 +1,65 @@
+{
+  "data": {
+    "search_by_raw_query": {
+      "search_timeline": {
+        "timeline": {
+          "instructions": [
+            {
+              "type": "TimelineAddEntries",
+              "entries": [
+                {
+                  "entryId": "tweet-201",
+                  "sortIndex": "201",
+                  "content": {
+                    "__typename": "TimelineTimelineItem",
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "__typename": "TimelineTweet",
+                      "itemType": "TimelineTweet",
+                      "tweetDisplayType": "Tweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "201",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "__typename": "User",
+                                "id": "u201",
+                                "rest_id": "9201",
+                                "legacy": {
+                                  "name": "Alice",
+                                  "screen_name": "alice"
+                                }
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "full_text": "pictures",
+                            "created_at": "Fri Dec 25 16:30:05 +0000 2026",
+                            "id_str": "201",
+                            "extended_entities": {
+                              "media": [
+                                {
+                                  "media_url_https": "https://example.invalid/a.jpg?x=1&y=\"2\""
+                                },
+                                {},
+                                {
+                                  "media_url_https": "https://example.invalid/b.jpg"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

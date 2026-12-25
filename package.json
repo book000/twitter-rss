@@ -12,28 +12,31 @@
     "start": "node dist/main.js",
     "compile:test": "tsc -p . --noEmit",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
-    "lint:prettier": "prettier --check src",
+    "lint:prettier": "prettier --check src test vitest.config.ts",
     "lint:eslint": "eslint . -c eslint.config.mjs",
-    "lint:tsc": "tsc",
+    "lint:tsc": "tsc && tsc -p tsconfig.test.json",
     "fix": "run-s fix:prettier fix:eslint",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
-    "fix:prettier": "prettier --write src",
-    "build": "tsc -p ."
+    "fix:prettier": "prettier --write src test vitest.config.ts",
+    "build": "tsc -p .",
+    "test": "vitest run --coverage"
   },
   "devDependencies": {
     "@book000/eslint-config": "1.18.23",
     "@types/node": "26.6.12",
     "@types/tough-cookie": "4.0.5",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.30.1",
   "type": "module",
   "imports": {
-    "#/*": "./dist/*.js"
+    "#app/*": "./dist/*.js"
   },
   "dependencies": {
     "@book000/node-utils": "1.27.27",

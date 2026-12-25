@@ -1,0 +1,91 @@
+{
+  "data": {
+    "search_by_raw_query": {
+      "search_timeline": {
+        "timeline": {
+          "instructions": [
+            {
+              "type": "TimelineAddEntries",
+              "entries": [
+                {
+                  "entryId": "tweet-101",
+                  "sortIndex": "101",
+                  "content": {
+                    "__typename": "TimelineTimelineItem",
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "__typename": "TimelineTweet",
+                      "itemType": "TimelineTweet",
+                      "tweetDisplayType": "Tweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "101",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "__typename": "User",
+                                "id": "u101",
+                                "rest_id": "9101",
+                                "legacy": {
+                                  "name": "Alice",
+                                  "screen_name": "alice"
+                                }
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "full_text": "  Hello <world> & \"friends\"\nsecond line  ",
+                            "created_at": "Fri Dec 25 16:30:05 +0000 2026",
+                            "id_str": "101"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "entryId": "tweet-102",
+                  "sortIndex": "102",
+                  "content": {
+                    "__typename": "TimelineTimelineItem",
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "__typename": "TimelineTweet",
+                      "itemType": "TimelineTweet",
+                      "tweetDisplayType": "Tweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "102",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "__typename": "User",
+                                "id": "u102",
+                                "rest_id": "9102",
+                                "legacy": {
+                                  "name": "Bob",
+                                  "screen_name": "bob"
+                                }
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "full_text": "It's fine",
+                            "created_at": "Fri Dec 25 16:30:05 +0000 2026",
+                            "id_str": "102"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

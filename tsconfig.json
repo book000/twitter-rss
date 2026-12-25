@@ -25,7 +25,7 @@
     "experimentalDecorators": true,
     "newLine": "LF",
     "paths": {
-      "#/*": ["./src/*"]
+      "#app/*": ["./src/*"]
     }
   },
   "include": ["src/**/*"]

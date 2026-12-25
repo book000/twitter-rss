@@ -24,28 +24,37 @@ pnpm dev            # run src/main.ts with tsx watch (hot reload)
 pnpm start          # node dist/main.js, i.e. generate the RSS from the compiled output (needs Twitter credentials); it does NOT compile, run `pnpm build` first
 pnpm build          # tsc -p .: compile to dist/
 pnpm compile:test   # tsc --noEmit
-pnpm lint           # prettier --check src + eslint + tsc, in parallel
-pnpm fix            # prettier --write src + eslint --fix
-node --test test/   # focused regression tests (test/generate-list.test.mjs, test/dockerfile-pnpm.test.mjs)
+pnpm lint           # prettier --check src test vitest.config.ts + eslint + tsc (src, then tests via tsconfig.test.json), in parallel
+pnpm fix            # prettier --write src test vitest.config.ts + eslint --fix
+pnpm test           # vitest run --coverage (no credentials or network needed)
 ```
 
-Run `node --test test/`, `pnpm lint`, and `pnpm build` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and pnpm in `package.json` (`packageManager`).
+Run `pnpm test`, `pnpm lint`, and `pnpm build` before committing. Running the tool needs Twitter credentials in environment variables or `.env`; see the README for the full list. Node.js is pinned in `.node-version` and pnpm in `package.json` (`packageManager`).
 
 ## Structure
 
-- `src/main.ts`: the whole application (login with cookie cache, search, RSS generation, `output/` index).
+- `src/main.ts`: entry point (EPIPE handling, `output/` creation, running the generation, CycleTLS cleanup and exit code).
+- `src/generate.ts`: orchestration and file I/O (`generateRSS()`, `generateList()`). Any failed search makes the run exit 1, so the workflow notifies Discord and skips deployment.
+- `src/feed.ts`: pure parsing and rendering (tweets to items, RSS XML, index HTML).
   - `sanitizeFileName()` turns a `data/searches.json` key into a safe file name (path traversal defense). Do not weaken it.
-  - Cookie cache expiry is `COOKIE_EXPIRY_DAYS` (90). CI refreshes `savedAt` on every run, so the effective expiry is 90 days after the last run that saved the session (successful or not). Cached cookies are probed once per run with a search request: an HTTP 401 discards the cache and triggers a fresh login, while any other probe error fails the run. Any failed search also makes the run exit 1, so the workflow notifies Discord and skips deployment.
+- `src/auth.ts`: cookie cache, login and session probe.
+  - Cookie cache expiry is `COOKIE_EXPIRY_DAYS` (90). CI refreshes `savedAt` on every run, so the effective expiry is 90 days after the last run that saved the session (successful or not). Cached cookies are probed once per run with a search request: an HTTP 401 discards the cache and triggers a fresh login, while any other probe error fails the run.
+- `src/cycletls-fetch.ts`: `fetch` over CycleTLS.
   - The JA3 fingerprint and the User-Agent are hard-coded in `cycleTLSFetchWithProxy` and intentionally come from different Chrome versions.
-- The package is ESM (`"type": "module"`) and run with `tsx` in development. Internal imports use the `#/` alias (`package.json` `imports` `#/*` -> `./dist/*.js`, `tsconfig.json` `paths` `#/*` -> `./src/*`); never add `.js` extensions to TS imports.
+  - Known latent bug: array-form headers are converted wrongly, recorded as `test.fails` in `test/cycletls-fetch.test.ts`; turn it into a normal test when fixing it.
+- `src/retry.ts`: retry with exponential backoff.
+- The package is ESM (`"type": "module"`) and run with `tsx` in development. Internal imports use the `#app/` alias (`package.json` `imports` `#app/*` -> `./dist/*.js`, `tsconfig.json` `paths` `#app/*` -> `./src/*`); never add `.js` extensions to TS imports. The alias is not `#/` because the Docker runner image uses Node 20, which rejects specifiers starting with `#/`, and the `src/` split made these imports exist at runtime.
 - `src/model/collect-result.ts`: RSS `Item` interface.
-- `test/generate-list.test.mjs`: focused index-rendering regression test using Node.js's built-in test runner.
-- `test/dockerfile-pnpm.test.mjs`: asserts that the pnpm tag in the `Dockerfile` equals `packageManager` in `package.json`.
+- `test/`: Vitest tests, with synthetic fixtures in `test/fixtures/` and shared stubs in `test/helpers/`.
+  - Stub HTTP at `TwitterOpenApi.fetchApi` / `globalThis.fetch`, fake only the third-party `cycletls` and `Scraper`, and never mock internal modules.
+  - `test/smoke.test.ts` runs `src/main.ts` as a subprocess; `test/repository.test.ts` asserts that the pnpm tag in the `Dockerfile` equals `packageManager` in `package.json` (the shared Renovate preset groups the two updates).
+- `vitest.config.ts`: test and coverage settings, including the coverage floor; `main.ts` and `model/` are excluded from coverage.
+- `tsconfig.test.json`: type check of the tests, used by `pnpm lint` and ESLint.
 - `data/searches.json`: search queries (tracked in Git); other files under `data/` are git-ignored.
 - `template.html`: template of `output/index.html`.
 - `pnpm-workspace.yaml`: pnpm settings (`minimumReleaseAgeExclude` for `@book000/*`); `allowBuilds: { esbuild: false }` because the dev-only `tsx` pulls in esbuild, whose install script is not needed (its binary comes from the optional platform package) and pnpm otherwise fails with `ERR_PNPM_IGNORED_BUILDS` (e.g. in the Docker builder stage).
 - `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`: container run on `zenika/alpine-chrome:with-puppeteer-xvfb` with Xvfb and x11vnc (VNC port 5910). The `Dockerfile` is multi-stage (the stages run `pnpm install` directly, not `pnpm fetch`, because `pnpm fetch` followed by `--offline --prod` leaves devDependencies in the virtual store): a pnpm base (copied from the `ghcr.io/pnpm/pnpm` image), a builder that runs `pnpm run build`, a prod-deps stage with a `--prod` install, and the runner, which contains only the production `node_modules`, `dist/`, `template.html` and `entrypoint.sh` (no pnpm, TypeScript or `src`). `entrypoint.sh` runs `node dist/main.js` in the background and forwards TERM/INT so the EXIT trap still cleans up Xvfb and x11vnc.
-- `.github/workflows/nodejs-ci.yml`: reusable Node.js CI from `book000/templates` (build and lint); `build` is compile-only and is what the CI runs. CI never runs the application because it requires Twitter credentials, so do not add a `generate` script (the template would run it).
+- `.github/workflows/nodejs-ci.yml`: reusable Node.js CI from `book000/templates` (lint, test, dependency check and build; required check `Node CI / Check finished Node CI`) plus a `docker-build` job that builds the image and checks that the compiled entry point starts. `build` is compile-only. CI never runs the application against Twitter because that requires credentials, so do not add a `generate` script (the template would run it).
 - `.github/workflows/update-rss.yml`: hourly RSS generation on a self-hosted runner, then GitHub Pages deployment (`pnpm build` runs after the install and before `pnpm start`); failures notify a Discord webhook. `data/twitter-cookies.json` is copied to and from the runner-local state directory (`${XDG_STATE_HOME:-$HOME/.local/state}/twitter-rss`, never the Actions cache) before and after the `Update RSS` step. Restored and bootstrapped workspace cookie files are restricted to mode `0600`. pnpm is set up with `pnpm/action-setup` after Node.js (the self-hosted runner has no system Node.js), and its version comes from `packageManager`.
 - `.github/workflows/setup-check.yml`: on pull requests, checks the Node.js / pnpm setup. Keep its setup steps in sync with `update-rss.yml` (its pnpm version check compares against `packageManager` in `package.json`).
 
@@ -55,6 +64,7 @@ Run `node --test test/`, `pnpm lint`, and `pnpm build` before committing. Runnin
 - Prettier: no semicolons, single quotes. ESLint: `@book000/eslint-config`.
 - Write JSDoc for functions and interfaces whose behavior is not obvious; comments explain constraints and intent, not what the code does.
 - Error messages are English. Never hard-code credentials or paths; use environment variables or config files.
+- Bug fixes should add a regression test.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and branches follow [Conventional Branch](https://conventional-branch.github.io) short form (`feat/...`, `fix/...`).
 - Do not commit to Renovate PRs.
 

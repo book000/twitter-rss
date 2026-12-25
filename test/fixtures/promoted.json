@@ -1,0 +1,94 @@
+{
+  "data": {
+    "search_by_raw_query": {
+      "search_timeline": {
+        "timeline": {
+          "instructions": [
+            {
+              "type": "TimelineAddEntries",
+              "entries": [
+                {
+                  "entryId": "tweet-301",
+                  "sortIndex": "301",
+                  "content": {
+                    "__typename": "TimelineTimelineItem",
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "__typename": "TimelineTweet",
+                      "itemType": "TimelineTweet",
+                      "tweetDisplayType": "Tweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "301",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "__typename": "User",
+                                "id": "u301",
+                                "rest_id": "9301",
+                                "legacy": {
+                                  "name": "Alice",
+                                  "screen_name": "alice"
+                                }
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "full_text": "buy now",
+                            "created_at": "Fri Dec 25 16:30:05 +0000 2026",
+                            "id_str": "301"
+                          }
+                        }
+                      },
+                      "promotedMetadata": {
+                        "advertiser_results": {}
+                      }
+                    }
+                  }
+                },
+                {
+                  "entryId": "tweet-302",
+                  "sortIndex": "302",
+                  "content": {
+                    "__typename": "TimelineTimelineItem",
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "__typename": "TimelineTweet",
+                      "itemType": "TimelineTweet",
+                      "tweetDisplayType": "Tweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "302",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "__typename": "User",
+                                "id": "u302",
+                                "rest_id": "9302",
+                                "legacy": {
+                                  "name": "Alice",
+                                  "screen_name": "alice"
+                                }
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "full_text": "organic",
+                            "created_at": "Fri Dec 25 16:30:05 +0000 2026",
+                            "id_str": "302"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
