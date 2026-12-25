@@ -41,6 +41,7 @@ test.each<[string, RequestInfo | URL]>([
 test.each<[string, HeadersInit]>([
   ['Headers', new Headers({ 'x-a': '1' })],
   ['object', { 'x-a': '1' }],
+  ['array', [['x-a', '1']]],
   [
     'iterable',
     {
@@ -49,16 +50,6 @@ test.each<[string, HeadersInit]>([
   ],
 ])('converts %s headers', async (_, headers) => {
   await cycleTLSFetchWithProxy('https://example.invalid/', { headers })
-
-  expect(sent()[1].headers).toEqual({ 'x-a': '1' })
-})
-
-// Known bug, left unchanged here: arrays also have entries(), which yields [index, pair],
-// so the Array.isArray branch is unreachable. Turn into a normal test when fixing it.
-test.fails('converts array headers', async () => {
-  await cycleTLSFetchWithProxy('https://example.invalid/', {
-    headers: [['x-a', '1']],
-  })
 
   expect(sent()[1].headers).toEqual({ 'x-a': '1' })
 })
