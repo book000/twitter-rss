@@ -1,4 +1,4 @@
-# Runs compile and lint with the reusable Node.js CI workflow. The Node.js version comes from .node-version
+# Runs lint, tests and build with the reusable Node.js CI workflow, and builds the Docker image. The Node.js version of the reusable workflow comes from .node-version
 
 name: Node CI
 
@@ -16,3 +16,23 @@ jobs:
   node-ci:
     name: Node CI
     uses: book000/templates/.github/workflows/reusable-nodejs-ci-pnpm.yml@master
+
+  docker-build:
+    name: Docker build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build image
+        run: docker build -t twitter-rss-test .
+
+      # Without /data the app exits at the search file check, which proves the compiled imports resolve
+      - name: Check compiled entry point
+        run: |
+          out=$(docker run --rm twitter-rss-test node dist/main.js 2>&1 || true)
+          echo "$out"
+          grep -F 'Search word file not found' <<<"$out"

@@ -178,7 +178,7 @@ The repository includes three GitHub Actions workflows:
 
 ### `nodejs-ci.yml` — Continuous Integration
 
-Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to compile and lint. CI never runs the application because it requires credentials, and the `build` script only compiles (`tsc`); the repository must not define a `generate` script, which the template would run. Feed generation runs in `update-rss.yml`.
+Runs on every push to `main`/`master` and on pull requests targeting them. Uses a [reusable workflow template](https://github.com/book000/templates) to lint, test (with a coverage floor) and compile, and builds the Docker image in a separate job. The tests stub HTTP, so CI needs no credentials and never runs the application against Twitter, and the `build` script only compiles (`tsc`); the repository must not define a `generate` script, which the template would run. Feed generation runs in `update-rss.yml`.
 
 ### `update-rss.yml` — RSS Update and Deployment
 
@@ -242,18 +242,21 @@ Runs on pull requests (targeting `main`/`master`) that touch `.node-version`, `p
 ```
 twitter-rss/
 ├── src/
-│   ├── main.ts                 # Main application entry point
+│   ├── main.ts                 # Entry point
+│   ├── generate.ts             # Orchestration and file I/O
+│   ├── feed.ts                 # Pure parsing and rendering (items, RSS XML, index HTML)
+│   ├── auth.ts                 # Cookie cache, login and session probe
+│   ├── cycletls-fetch.ts       # fetch over CycleTLS
+│   ├── retry.ts                # Retry with exponential backoff
 │   └── model/
 │       └── collect-result.ts   # RSS Item interface definition
-├── test/
-│   ├── generate-list.test.mjs  # Index-rendering regression test
-│   └── dockerfile-pnpm.test.mjs # Dockerfile pnpm tag vs packageManager check
+├── test/                       # Vitest tests, synthetic fixtures and HTTP stubs
 ├── data/
 │   └── searches.json           # Search query configuration (key: filename, value: query)
 ├── .github/
 │   ├── apt-packages.txt        # apt dependencies for self-hosted runner
 │   └── workflows/
-│       ├── nodejs-ci.yml       # CI: compile + lint check
+│       ├── nodejs-ci.yml       # CI: lint, tests, build, Docker build
 │       ├── setup-check.yml     # PR check: Node.js / pnpm setup
 │       └── update-rss.yml      # RSS update + GitHub Pages deployment
 ├── Dockerfile                  # Docker image (zenika/alpine-chrome based)
@@ -263,13 +266,15 @@ twitter-rss/
 ├── .node-version               # Node.js version used locally and in CI
 ├── pnpm-workspace.yaml         # pnpm settings
 ├── tsconfig.json               # TypeScript compiler settings
+├── tsconfig.test.json          # Type check of the tests
+├── vitest.config.ts            # Test and coverage settings
 ├── eslint.config.mjs           # ESLint configuration
 └── .prettierrc.yml             # Prettier configuration
 ```
 
 **Data flow:**
 
-1. `main.ts` reads `data/searches.json` to get search queries.
+1. `generate.ts` reads `data/searches.json` to get search queries.
 2. It authenticates with Twitter using saved cookies or fresh login via `@the-convocation/twitter-scraper` (with CycleTLS for TLS fingerprint spoofing).
 3. For each query, it calls the Twitter search API via `twitter-openapi-typescript`.
 4. Results are mapped to RSS 2.0 `<item>` elements (title = JST timestamp, content = tweet text + media images).
@@ -294,8 +299,8 @@ pnpm build
 # Type-check only (no emit)
 pnpm compile:test
 
-# Run the index-rendering regression test
-node --test test/
+# Run the tests with coverage (no credentials or network needed)
+pnpm test
 
 # Lint (Prettier + ESLint + TypeScript, runs in parallel)
 pnpm lint

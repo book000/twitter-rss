@@ -1,4 +1,4 @@
-FROM ghcr.io/pnpm/pnpm:12.28.0-alpine AS pnpm
+FROM ghcr.io/pnpm/pnpm:12.30.1-alpine AS pnpm
 
 FROM node:26-alpine AS base
 

@@ -178,7 +178,7 @@ Docker イメージは [`zenika/alpine-chrome:with-puppeteer-xvfb`](https://gith
 
 ### `nodejs-ci.yml` — 継続的インテグレーション
 
-`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用してコンパイルと Lint チェックを実施します。アプリケーションは認証情報を必要とするため CI では実行しません。`build` スクリプトはコンパイル（`tsc`）のみを行います。テンプレートが実行してしまう `generate` スクリプトをこのリポジトリに定義してはいけません。フィードの生成は `update-rss.yml` で行います。
+`main`/`master` へのプッシュおよびそれらを対象とするプルリクエスト時に実行されます。[再利用可能なワークフローテンプレート](https://github.com/book000/templates) を使用して Lint、テスト（カバレッジの下限あり）、コンパイルを実施し、別ジョブで Docker イメージをビルドします。テストは HTTP をスタブするため CI に認証情報は不要で、Twitter に対してアプリケーションを実行することはありません。`build` スクリプトはコンパイル（`tsc`）のみを行います。テンプレートが実行してしまう `generate` スクリプトをこのリポジトリに定義してはいけません。フィードの生成は `update-rss.yml` で行います。
 
 ### `update-rss.yml` — RSS 更新とデプロイ
 
@@ -242,18 +242,21 @@ gh secret set TWITTER_COOKIES_JSON --body "$(cat data/twitter-cookies.json)"
 ```
 twitter-rss/
 ├── src/
-│   ├── main.ts                 # メインアプリケーションエントリポイント
+│   ├── main.ts                 # エントリポイント
+│   ├── generate.ts             # 処理の流れとファイル入出力
+│   ├── feed.ts                 # 純粋な解析・整形（item、RSS XML、インデックス HTML）
+│   ├── auth.ts                 # Cookie キャッシュ、ログイン、セッション検証
+│   ├── cycletls-fetch.ts       # CycleTLS を使う fetch
+│   ├── retry.ts                # 指数バックオフ付き再試行
 │   └── model/
 │       └── collect-result.ts   # RSS Item インターフェース定義
-├── test/
-│   ├── generate-list.test.mjs  # インデックス生成の回帰テスト
-│   └── dockerfile-pnpm.test.mjs # Dockerfile の pnpm タグと packageManager の一致チェック
+├── test/                       # Vitest のテスト、合成フィクスチャ、HTTP スタブ
 ├── data/
 │   └── searches.json           # 検索クエリ設定（キー：ファイル名、値：クエリ）
 ├── .github/
 │   ├── apt-packages.txt        # セルフホストランナー用 apt 依存パッケージ
 │   └── workflows/
-│       ├── nodejs-ci.yml       # CI：コンパイル・Lint チェック
+│       ├── nodejs-ci.yml       # CI：Lint、テスト、ビルド、Docker ビルド
 │       ├── setup-check.yml     # PR チェック：Node.js / pnpm のセットアップ
 │       └── update-rss.yml      # RSS 更新・GitHub Pages デプロイ
 ├── Dockerfile                  # Docker イメージ（zenika/alpine-chrome ベース）
@@ -263,13 +266,15 @@ twitter-rss/
 ├── .node-version               # ローカルと CI で使用する Node.js バージョン
 ├── pnpm-workspace.yaml         # pnpm 設定
 ├── tsconfig.json               # TypeScript コンパイラ設定
+├── tsconfig.test.json          # テストの型チェック
+├── vitest.config.ts            # テストとカバレッジの設定
 ├── eslint.config.mjs           # ESLint 設定
 └── .prettierrc.yml             # Prettier 設定
 ```
 
 **データの流れ：**
 
-1. `main.ts` が `data/searches.json` を読み込み、検索クエリを取得します。
+1. `generate.ts` が `data/searches.json` を読み込み、検索クエリを取得します。
 2. 保存済み Cookie または `@the-convocation/twitter-scraper`（CycleTLS による TLS フィンガープリント偽装付き）を使用して Twitter に認証します。
 3. 各クエリについて、`twitter-openapi-typescript` 経由で Twitter 検索 API を呼び出します。
 4. 結果を RSS 2.0 の `<item>` 要素にマッピングします（タイトル = JST タイムスタンプ、コンテンツ = ツイートテキスト + メディア画像）。
@@ -294,8 +299,8 @@ pnpm build
 # 型チェックのみ（出力なし）
 pnpm compile:test
 
-# インデックス生成の回帰テストを実行
-node --test test/
+# カバレッジ付きでテストを実行（認証情報もネットワークも不要）
+pnpm test
 
 # Lint チェック（Prettier + ESLint + TypeScript、並列実行）
 pnpm lint
