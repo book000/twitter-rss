@@ -207,8 +207,8 @@ importers:
         specifier: 5.0.1
         version: 5.0.1
       twitter-openapi-typescript:
-        specifier: 0.1.14
-        version: 0.1.14
+        specifier: 0.1.15
+        version: 0.1.15
     devDependencies:
       '@book000/eslint-config':
         specifier: 1.18.23
@@ -1991,8 +1991,8 @@ packages:
   twitter-openapi-typescript-generated@0.1.13:
     resolution: {integrity: sha512-FtTmv5FXU7TgGBI785dLzsoikGVuY32NoHmm1FBwikdKdxyLMg22TN02IdMBQTKI/zauDlNERwktsM4onRj2WQ==}
 
-  twitter-openapi-typescript@0.1.14:
-    resolution: {integrity: sha512-qkS6m7eTn0dx6P6ECSdDzrmVJo2IlR2TqdXc9OpGE0Wertu6fDZ1CRmybZkZdjkl+dZuvLYPUUakcfpqQjTT6A==}
+  twitter-openapi-typescript@0.1.15:
+    resolution: {integrity: sha512-0vQMtzRnEJezi0R5Ab7BO+imSy/K1ialJVbh68VMiHrSdel4zi703PpBzA1rjAV1ToV5B+YXhMZPtvta5Mll9w==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -3804,7 +3804,7 @@ snapshots:
 
   twitter-openapi-typescript-generated@0.1.13: {}
 
-  twitter-openapi-typescript@0.1.14:
+  twitter-openapi-typescript@0.1.15:
     dependencies:
       twitter-openapi-typescript-generated: 0.1.13
       x-client-transaction-id-generater: 0.0.8
