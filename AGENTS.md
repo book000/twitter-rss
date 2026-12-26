@@ -41,7 +41,6 @@ Run `pnpm test`, `pnpm lint`, and `pnpm build` before committing. Running the to
   - Cookie cache expiry is `COOKIE_EXPIRY_DAYS` (90). CI refreshes `savedAt` on every run, so the effective expiry is 90 days after the last run that saved the session (successful or not). Cached cookies are probed once per run with a search request: an HTTP 401 discards the cache and triggers a fresh login, while any other probe error fails the run.
 - `src/cycletls-fetch.ts`: `fetch` over CycleTLS.
   - The JA3 fingerprint and the User-Agent are hard-coded in `cycleTLSFetchWithProxy` and intentionally come from different Chrome versions.
-  - Known latent bug: array-form headers are converted wrongly, recorded as `test.fails` in `test/cycletls-fetch.test.ts`; turn it into a normal test when fixing it.
 - `src/retry.ts`: retry with exponential backoff.
 - The package is ESM (`"type": "module"`) and run with `tsx` in development. Internal imports use the `#app/` alias (`package.json` `imports` `#app/*` -> `./dist/*.js`, `tsconfig.json` `paths` `#app/*` -> `./src/*`); never add `.js` extensions to TS imports. The alias is not `#/` because the Docker runner image uses Node 20, which rejects specifiers starting with `#/`, and the `src/` split made these imports exist at runtime.
 - `src/model/collect-result.ts`: RSS `Item` interface.
