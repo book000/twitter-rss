@@ -211,8 +211,8 @@ importers:
         version: 0.1.15
     devDependencies:
       '@book000/eslint-config':
-        specifier: 1.18.23
-        version: 1.18.23(eslint@10.17.0)(typescript@6.0.3)
+        specifier: 1.18.24
+        version: 1.18.24(eslint@10.17.0)(typescript@6.0.3)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -264,8 +264,8 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@book000/eslint-config@1.18.23':
-    resolution: {integrity: sha512-Se8EqNTq+Pcfbi6KXEM1ZVuDKR++i3yQtHpl4/VatlV3fYtYeDzJXso2cpOBnOyJ8Ux2iRLbgTlCJUPAjTko0A==}
+  '@book000/eslint-config@1.18.24':
+    resolution: {integrity: sha512-9PJWRF7edhDk78P8JN20NHE8csSeIVuqf69f4HRecdxlDwuhboacMSk5Pw/U+A+ziwEbLyF6IejzHlfxhtUrpg==}
     peerDependencies:
       eslint: ^10.4.0
 
@@ -890,10 +890,6 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
-
-  '@typescript-eslint/types@8.76.0':
-    resolution: {integrity: sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@typescript-eslint/types@8.77.0':
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
@@ -2217,7 +2213,7 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@book000/eslint-config@1.18.23(eslint@10.17.0)(typescript@6.0.3)':
+  '@book000/eslint-config@1.18.24(eslint@10.17.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.77.0(eslint@10.17.0)(typescript@6.0.3)
       eslint: 10.17.0
@@ -2591,7 +2587,7 @@ snapshots:
   '@stylistic/eslint-plugin@5.10.0(eslint@10.17.0)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0)
-      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/types': 8.77.0
       eslint: 10.17.0
       eslint-visitor-keys: 4.2.1
       espree: 10.4.0
@@ -2708,8 +2704,6 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
-
-  '@typescript-eslint/types@8.76.0': {}
 
   '@typescript-eslint/types@8.77.0': {}
 
