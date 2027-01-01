@@ -39,7 +39,7 @@
     "#app/*": "./dist/*.js"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.37",
+    "@book000/node-utils": "1.27.40",
     "@the-convocation/twitter-scraper": "0.22.3",
     "cycletls": "2.0.5",
     "dotenv": "18.0.10",
